@@ -1,0 +1,28 @@
+# Example labeler.yml
+# Add labels to issues and pull requests based on the paths of files being changed.
+
+# Documentation changes
+documentation:
+  - '**.md'
+  - 'docs/**'
+
+# Bug fixes
+bug:
+  - '.github/ISSUE_TEMPLATE/bug_report.yml'
+
+# New features
+feature:
+  - '.github/ISSUE_TEMPLATE/feature_request.yml'
+
+# Configuration files
+configuration:
+  - 'package.json'
+  - 'package-lock.json'
+  - '.eslintrc.json'
+  - 'eslint.config.js'
+  - '.prettierrc.json'
+  - '.jsonlintrc.json'
+  - '.markdownlint.json'
+  - '.github/workflows/**'
+  - '.github/labeler.yml'
+  - 'release-please-config.json'

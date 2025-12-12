@@ -1,0 +1,6 @@
+{
+  "parser": "json",
+  "rules": {
+    "indent": ["error", 2]
+  }
+}

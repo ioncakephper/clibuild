@@ -1,0 +1,42 @@
+name: Documentation Refinement
+description: Suggest improvements, corrections, or clarifications for the project's documentation.
+title: '[Docs]: '
+labels: ['documentation', 'triage']
+assignees: ['ioncakephper'] # Replace with actual maintainer's username(s) or leave empty for no default assignee
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us improve our documentation!
+  - type: input
+    id: contact
+    attributes:
+      label: Contact Details
+      description: How can we get in touch with you if we need more info?
+      placeholder: ex. email@example.com
+    validations:
+      required: false
+  - type: textarea
+    id: problem-description
+    attributes:
+      label: What part of the documentation needs refinement?
+      description: Please provide details on the specific section, page, or aspect of the documentation that needs attention. Include a link if possible.
+      placeholder: "e.g., The 'Installation' section in README.md is unclear about dependency X."
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-change
+    attributes:
+      label: Suggested change or improvement
+      description: Describe the changes you would like to see. Be as specific as possible.
+      placeholder: 'e.g., Add a step-by-step guide for installing dependency X, or correct the typo on line Y.'
+    validations:
+      required: true
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Add any other context or screenshots relevant to your suggestion here.
+    validations:
+      required: false
