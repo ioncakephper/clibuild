@@ -2,7 +2,7 @@ import { Command } from 'commander';
 
 const command = new Command('validate');
 command.description('Validate a CLI');
-command.argument('[patterns...]', 'file patterns to include in the build');
+command.argument('[patterns...]', 'file patterns to validate');
 
 command.option('-e, --exclude <patterns...>', 'file patterns to exclude from the build');
 
