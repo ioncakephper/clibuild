@@ -43,6 +43,7 @@
     "lint:fix": "npm-run-all -l -p lint:js:fix",
     "lint:js": "eslint . --cache --ext .js,.jsx,.mjs",
     "lint:js:fix": "eslint . --cache --ext .js,.jsx,.mjs --fix",
+    "start": "node src/index.js",
     "test": "npx jest"
   },
   "jest": {
