@@ -1,44 +1,83 @@
-import { exec } from 'child_process';
-import path from 'path';
+import { Command } from 'commander';
+import { createProgram } from './index.js';
 
-const cliPath = path.join(process.cwd(), 'src', 'index.js');
+describe('createProgram', () => {
+  it('should create a Command instance', () => {
+    const program = createProgram();
+    expect(program).toBeInstanceOf(Command);
+  });
+});
 
-describe('CLI Basic Functionality', () => {
-  test('should output "Hello World!" when run without arguments', (done) => {
-    exec(`node "${cliPath}"`, (error, stdout, stderr) => {
-      if (error) {
-        console.error(`exec error: ${error}`);
-        return done(error);
-      }
-      expect(stdout.trim()).toBe('Hello World!');
-      expect(stderr).toBe('');
-      done();
+describe('CLI Tool', () => {
+  let program;
+  let consoleSpy;
+
+  beforeEach(() => {
+    program = createProgram();
+    consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    jest.spyOn(program, 'outputHelp').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('should run without errors', () => {
+    expect(() => program.parse(['node', 'test'])).not.toThrow();
+  });
+
+  it('should show help by default', () => {
+    program.parse(['node', 'test']);
+    expect(program.outputHelp).toHaveBeenCalled();
+  });
+
+  it('should enable verbose logging', () => {
+    program.parse(['node', 'test', '--verbose']);
+    expect(program.opts().verbose).toBe(true);
+  });
+
+  it('should enable debug logging', () => {
+    program.parse(['node', 'test', '--debug']);
+    expect(program.opts().debug).toBe(true);
+  });
+
+  describe('build command', () => {
+    it('should be a registered command', () => {
+      const command = program.commands.find((c) => c.name() === 'build');
+      expect(command).toBeDefined();
+    });
+
+    it('should parse doc-root option', () => {
+      program.parse(['node', 'test', 'build', '--doc-root', '/custom/docs']);
+      const cmd = program.commands.find((c) => c.name() === 'build');
+      expect(cmd.opts().docRoot).toBe('/custom/docs');
+    });
+
+    it('should call the build action', () => {
+      program.parse(['node', 'test', 'build']);
+      expect(consoleSpy).toHaveBeenCalledWith('Building CLI...');
     });
   });
 
-  test('should display version information with --version', (done) => {
-    exec(`node "${cliPath}" --version`, (error, stdout, stderr) => {
-      if (error) {
-        console.error(`exec error: ${error}`);
-        return done(error);
-      }
-      // Assuming the version is '0.1.0' from package.json/program.version()
-      expect(stdout.trim()).toBe('0.1.0');
-      expect(stderr).toBe('');
-      done();
+  describe('validate command', () => {
+    it('should be a registered command', () => {
+      const command = program.commands.find((c) => c.name() === 'validate');
+      expect(command).toBeDefined();
     });
-  });
 
-  test('should display help information with --help', (done) => {
-    exec(`node "${cliPath}" --help`, (error, stdout, stderr) => {
-      if (error) {
-        console.error(`exec error: ${error}`);
-        return done(error);
-      }
-      expect(stdout).toContain('Usage: clibuilder [options]');
-      expect(stdout).toContain('A CLI builder using declarative format');
-      expect(stderr).toBe('');
-      done();
+    it('should parse exclude option', () => {
+      program.parse(['node', 'test', 'validate', '--exclude', 'node_modules/**']);
+      const cmd = program.commands.find((c) => c.name() === 'validate');
+      expect(cmd.opts().exclude).toEqual(['node_modules/**']);
+    });
+
+    it('should call the validate action with patterns and options', () => {
+      const patterns = ['src/**/*.js'];
+      const options = { exclude: ['node_modules/**'] };
+      program.parse(['node', 'test', 'validate', ...patterns, '--exclude', ...options.exclude]);
+      expect(consoleSpy).toHaveBeenCalledWith('Validating CLI...');
+      expect(consoleSpy).toHaveBeenCalledWith('Patterns:', patterns);
+      expect(consoleSpy).toHaveBeenCalledWith('Options:', expect.objectContaining(options));
     });
   });
 });
