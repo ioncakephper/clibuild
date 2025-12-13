@@ -1,7 +1,7 @@
 ---
 name: Bug Report
 description: File a bug report to help us improve.
-title: '[Bug]: Empty cli'
+title: '[Bug]: '
 labels: ['bug', 'triage']
 assignees: ['IonGireada'] # Replace with actual maintainer's username(s) or leave empty for no default assignee
 ---
