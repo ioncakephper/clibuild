@@ -1,8 +1,8 @@
 ```bash
-cl
-cl -h
-cl --help
+clibuild
+clibuild -h
+clibuild --help
 
-cl -V
-cl --version
+clibuild -V
+clibuild --version
 ```
